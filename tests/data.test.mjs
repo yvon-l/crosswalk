@@ -31,6 +31,18 @@ test("every reference is a real clause, control or article of its framework", ()
   }
 });
 
+test("every ISO 27001 Annex A control and every SOC 2 common criterion is mapped somewhere", () => {
+  const iso = new Set(), soc = new Set();
+  for (const t of TOPICS) {
+    for (const r of t.refs.iso) { const a = /^A\.(\d)\.(\d+)(?: to A\.\d\.(\d+))?$/.exec(r.id); if (a) for (let i = +a[2]; i <= (a[3] ? +a[3] : +a[2]); i++) iso.add(`${a[1]}.${i}`); }
+    for (const r of t.refs.soc2) soc.add(r.id);
+  }
+  const missingIso = Object.entries(ISO_A).flatMap(([k, n]) => Array.from({ length: n }, (_, i) => `${k}.${i + 1}`)).filter((c) => !iso.has(c));
+  const missingSoc = Object.entries(SOC2_CC).flatMap(([k, n]) => Array.from({ length: n }, (_, i) => `CC${k}.${i + 1}`)).filter((c) => !soc.has(c));
+  assert.deepEqual(missingIso, [], "all 93 Annex A controls");
+  assert.deepEqual(missingSoc, [], "CC1.1 to CC9.2");
+});
+
 test("topics are unique, and every summary is short, plain and our own words", () => {
   const ids = TOPICS.map((t) => t.id);
   assert.equal(new Set(ids).size, ids.length);
@@ -88,4 +100,39 @@ test("CSV covers every topic, marks gaps and can't become a formula", () => {
   assert.match(csv, /Security updates for customers,ISO 27001,,Nothing specific/);
   for (const t of TOPICS) assert.ok(csv.includes(t.title.includes(",") ? `"${t.title}"` : t.title), t.title);
   assert.ok(!/(^|,)[=+@]/m.test(csv.replace(/"'[=+\-@]/g, "")), "no cell starts with a formula character");
+});
+
+test("search never throws or stalls, whatever is typed", () => {
+  const nasty = ["", " ", "(((((", ")))", "a.".repeat(5000), "1.".repeat(20000), "\u0000‮<script>", "art. art. art.", "CC", "P", "A.", "21(2)(", "\\", "$^.*+?", "🙂", "a ".repeat(10000)];
+  let seed = 42;
+  const rand = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const chars = "aA.()0123456789 cCpPrRtT-_,/\\\"'<>&";
+  for (let i = 0; i < 2000; i++) nasty.push(Array.from({ length: 1 + Math.floor(rand() * 40) }, () => chars[Math.floor(rand() * chars.length)]).join(""));
+  const start = Date.now();
+  for (const q of nasty) {
+    const r = search(q);
+    assert.ok(Array.isArray(r));
+    for (const x of r) assert.ok(x.topic && x.hits instanceof Set);
+  }
+  assert.ok(Date.now() - start < 3000, `took ${Date.now() - start} ms`);
+});
+
+test("topic ids are safe to use as HTML ids and anchors", () => {
+  for (const t of TOPICS) assert.match(t.id, /^[a-z]+$/);
+});
+
+test("the CSV reads back to exactly the data", () => {
+  // A small CSV reader, enough for quoted cells with commas and quotes.
+  const rows = [];
+  let row = [], cell = "", q = false;
+  const text = toCsv();
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; continue; }
+    if (c === '"') q = true; else if (c === ",") { row.push(cell); cell = ""; } else if (c === "\r") { /* skip */ } else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; } else cell += c;
+  }
+  row.push(cell); rows.push(row);
+  assert.ok(rows.every((r) => r.length === 4), "four columns on every row");
+  const refs = TOPICS.flatMap((t) => FRAMEWORKS.flatMap((f) => t.refs[f.id].map((r) => [t.title, f.short, r.id, r.note])));
+  for (const ref of refs) assert.ok(rows.some((r) => r.join("|") === ref.join("|")), ref.join(" | "));
 });

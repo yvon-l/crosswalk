@@ -66,7 +66,7 @@ export const TOPICS = [
     about: "Who at the top owns security, approves the approach and answers for it.",
     refs: {
       iso: [r("Clause 5.1", "Top management shows leadership and commitment to the ISMS."), r("Clause 5.3", "Roles, responsibilities and authorities are assigned and communicated."), r("A.5.2", "Security roles and responsibilities are defined and allocated."), r("A.5.4", "Management requires staff to apply security per policy."), r("Clause 9.3", "Management reviews the ISMS at planned intervals.")],
-      soc2: [r("CC1.2", "The board is independent of management and oversees internal control."), r("CC1.3", "Management sets structures, reporting lines and authority."), r("CC1.5", "People are held accountable for their control responsibilities.")],
+      soc2: [r("CC1.2", "The board is independent of management and oversees internal control."), r("CC1.1", "A commitment to integrity and ethical values."), r("CC1.3", "Management sets structures, reporting lines and authority."), r("CC1.5", "People are held accountable for their control responsibilities.")],
       nis2: [r("Art. 20(1)", "Management bodies approve the Article 21 measures, oversee them and can be held liable."), r("Art. 20(2)", "Members of management bodies must follow cybersecurity training.")],
       dora: [r("Art. 5(2)", "The management body defines, approves and oversees ICT risk management and bears final responsibility."), r("Art. 5(4)", "Management body members keep their ICT risk knowledge up to date with training.")],
       cra: [r("Art. 13(1)", "The manufacturer is responsible for the product meeting the essential requirements in Annex I.")],
@@ -90,7 +90,7 @@ export const TOPICS = [
     about: "Finding what could go wrong, judging how bad it is, and deciding what to do about it.",
     refs: {
       iso: [r("Clause 6.1.2", "A defined process for assessing information security risks."), r("Clause 6.1.3", "Risk treatment, with a Statement of Applicability for Annex A controls."), r("Clause 8.2", "Risk assessments are run at planned intervals and on significant change.")],
-      soc2: [r("CC3.1", "Objectives are clear enough to identify risks against them."), r("CC3.2", "Risks to objectives are identified and analysed."), r("CC3.3", "The potential for fraud is considered."), r("CC3.4", "Changes that could affect controls are identified and assessed.")],
+      soc2: [r("CC3.1", "Objectives are clear enough to identify risks against them."), r("CC3.2", "Risks to objectives are identified and analysed."), r("CC3.3", "The potential for fraud is considered."), r("CC3.4", "Changes that could affect controls are identified and assessed."), r("CC5.1", "Control activities are chosen and developed to bring risks down to acceptable levels.")],
       nis2: [r("Art. 21(1)", "Measures are appropriate and proportionate to the risks, taking an all-hazards approach."), r("Art. 21(2)(a)", "Policies on risk analysis.")],
       dora: [r("Art. 6(1)", "A sound, comprehensive and documented ICT risk management framework."), r("Art. 8(2)", "Identify sources of ICT risk and assess cyber threats and vulnerabilities."), r("Art. 8(3)", "Assess risk on each major change to network and information systems.")],
       cra: [r("Art. 13(2)", "Assess the product's cybersecurity risks and take them into account through its life."), r("Art. 13(3)", "Document the risk assessment and update it during the support period."), r("Annex I, Part I (1)", "Design, develop and produce the product to a level of security fitting its risks.")],
@@ -113,7 +113,7 @@ export const TOPICS = [
     title: "Access control and authentication",
     about: "Giving people and systems only the access they need, and making sure they are who they say.",
     refs: {
-      iso: [r("A.5.15", "Rules for physical and logical access."), r("A.5.16", "Identities are managed through their full life."), r("A.5.17", "Passwords and other authentication information are managed."), r("A.5.18", "Access rights are granted, reviewed and removed."), r("A.8.2", "Privileged access is restricted and managed."), r("A.8.3", "Access to information is restricted by policy."), r("A.8.5", "Secure authentication, such as multi-factor where needed.")],
+      iso: [r("A.5.15", "Rules for physical and logical access."), r("A.5.16", "Identities are managed through their full life."), r("A.5.17", "Passwords and other authentication information are managed."), r("A.5.18", "Access rights are granted, reviewed and removed."), r("A.8.2", "Privileged access is restricted and managed."), r("A.8.3", "Access to information is restricted by policy."), r("A.8.5", "Secure authentication, such as multi-factor where needed."), r("A.5.3", "Conflicting duties and areas of responsibility are segregated."), r("A.8.4", "Read and write access to source code and development tools is managed."), r("A.8.18", "Utility programs that can override controls are restricted.")],
       soc2: [r("CC6.1", "Logical access security over protected information assets."), r("CC6.2", "Users are registered and authorised before access is issued."), r("CC6.3", "Access is granted, changed and removed on least privilege and segregation of duties.")],
       nis2: [r("Art. 21(2)(i)", "Access control policies."), r("Art. 21(2)(j)", "Multi-factor or continuous authentication solutions where appropriate.")],
       dora: [r("Art. 9(4)(c)", "Limit physical and logical access to what legitimate functions need."), r("Art. 9(4)(d)", "Strong authentication mechanisms based on relevant standards.")],
@@ -138,7 +138,7 @@ export const TOPICS = [
     about: "Starting from safe settings, removing what isn't needed and keeping systems that way.",
     refs: {
       iso: [r("A.8.1", "User endpoint devices are protected."), r("A.8.9", "Configurations, including security configurations, are set, documented and monitored."), r("A.8.19", "Software installation on operational systems is controlled.")],
-      soc2: [r("CC6.8", "Unauthorised or malicious software is prevented or detected."), r("CC7.1", "Configuration standards and monitoring catch changes that introduce vulnerabilities.")],
+      soc2: [r("CC6.8", "Unauthorised or malicious software is prevented or detected."), r("CC5.2", "General controls over technology support the achievement of objectives."), r("CC7.1", "Configuration standards and monitoring catch changes that introduce vulnerabilities.")],
       nis2: [r("Art. 21(2)(g)", "Basic cyber hygiene practices.")],
       dora: [r("Art. 9(2)", "ICT security tools and processes that keep systems resilient and data secure."), r("RTS 2024/1774 Art. 11", "Data and system security, including secure configuration baselines.")],
       cra: [r("Annex I, Part I (2)(b)", "Ship with a secure by default configuration, with a way to reset to the original state."), r("Annex I, Part I (2)(j)", "Design to limit attack surfaces, including external interfaces.")],
@@ -173,7 +173,7 @@ export const TOPICS = [
     title: "Secure development",
     about: "Building security into how software is designed, written, tested and released.",
     refs: {
-      iso: [r("A.8.25", "Rules for the secure development life cycle."), r("A.8.26", "Security requirements are identified for applications."), r("A.8.27", "Secure system architecture and engineering principles."), r("A.8.28", "Secure coding principles."), r("A.8.29", "Security testing during development and acceptance."), r("A.8.30", "Outsourced development is directed and monitored."), r("A.8.31", "Development, test and production are kept separate.")],
+      iso: [r("A.8.25", "Rules for the secure development life cycle."), r("A.8.26", "Security requirements are identified for applications."), r("A.8.27", "Secure system architecture and engineering principles."), r("A.8.28", "Secure coding principles."), r("A.8.29", "Security testing during development and acceptance."), r("A.8.30", "Outsourced development is directed and monitored."), r("A.8.31", "Development, test and production are kept separate."), r("A.5.8", "Security is built into project management.")],
       soc2: [r("CC8.1", "Changes to infrastructure, data, software and procedures are authorised, designed, developed, tested and approved.")],
       nis2: [r("Art. 21(2)(e)", "Security in the acquisition, development and maintenance of systems.")],
       dora: [r("RTS 2024/1774 Art. 16", "ICT systems acquisition, development and maintenance, including testing and code review.")],
@@ -233,10 +233,10 @@ export const TOPICS = [
     title: "Business continuity, backup and recovery",
     about: "Keeping essential services running through a disruption and getting back afterwards.",
     refs: {
-      iso: [r("A.5.29", "Security is maintained during disruption."), r("A.5.30", "ICT readiness for business continuity is planned and tested."), r("A.8.13", "Backups are taken and tested under an agreed policy."), r("A.8.14", "Enough redundancy to meet availability needs.")],
-      soc2: [r("A1.2", "Environmental protections, backup and recovery infrastructure (availability criteria)."), r("A1.3", "Recovery plan procedures are tested."), r("CC9.1", "Risk mitigation for business disruptions.")],
+      iso: [r("A.5.29", "Security is maintained during disruption."), r("A.5.30", "ICT readiness for business continuity is planned and tested."), r("A.8.13", "Backups are taken and tested under an agreed policy."), r("A.8.14", "Enough redundancy to meet availability needs."), r("A.8.6", "Use of resources is monitored and adjusted to meet capacity needs.")],
+      soc2: [r("A1.2", "Environmental protections, backup and recovery infrastructure (availability criteria)."), r("A1.1", "Processing capacity is monitored and managed to meet availability commitments."), r("A1.3", "Recovery plan procedures are tested."), r("CC9.1", "Risk mitigation for business disruptions.")],
       nis2: [r("Art. 21(2)(c)", "Business continuity, such as backup management and disaster recovery, and crisis management.")],
-      dora: [r("Art. 11", "An ICT business continuity policy with response and recovery plans, tested."), r("Art. 12", "Backup policies, restoration and recovery procedures.")],
+      dora: [r("Art. 11", "An ICT business continuity policy with response and recovery plans, tested."), r("Art. 12", "Backup policies, restoration and recovery procedures."), r("RTS 2024/1774 Art. 9", "Capacity and performance management.")],
       cra: [r("Annex I, Part I (2)(h)", "Protect the availability of essential functions, including resilience against denial of service.")],
     },
   },
@@ -294,7 +294,7 @@ export const TOPICS = [
     about: "Checking that security measures actually work, through tests, audits and reviews.",
     refs: {
       iso: [r("Clause 9.1", "Monitoring, measurement, analysis and evaluation."), r("Clause 9.2", "Internal audits at planned intervals."), r("A.5.35", "Independent review of the approach to security."), r("A.5.36", "Compliance with policies, rules and standards is reviewed."), r("A.8.34", "Audit testing is planned so it doesn't disrupt operations.")],
-      soc2: [r("CC4.1", "Ongoing and separate evaluations check that controls are present and working."), r("CC4.2", "Deficiencies are communicated and fixed in time.")],
+      soc2: [r("CC4.1", "Ongoing and separate evaluations check that controls are present and working."), r("CC4.2", "Deficiencies are communicated and fixed in time."), r("CC2.1", "Relevant, good-quality information is obtained and used to support internal control.")],
       nis2: [r("Art. 21(2)(f)", "Policies and procedures to assess the effectiveness of the measures.")],
       dora: [r("Arts 24 and 25", "A risk-based digital operational resilience testing programme."), r("Art. 26", "Threat-led penetration testing for significant entities, at least every three years."), r("Art. 6(6)", "The ICT risk management framework is audited regularly.")],
       cra: [r("Annex I, Part II (3)", "Regular tests and reviews of the product's security.")],
@@ -305,7 +305,7 @@ export const TOPICS = [
     title: "Network security",
     about: "Protecting networks and the traffic on them, and keeping parts separate.",
     refs: {
-      iso: [r("A.8.20", "Networks and devices are secured, managed and controlled."), r("A.8.21", "Security of network services is identified and monitored."), r("A.8.22", "Groups of services, users and systems are segregated."), r("A.8.23", "Access to external websites is managed.")],
+      iso: [r("A.8.20", "Networks and devices are secured, managed and controlled."), r("A.8.21", "Security of network services is identified and monitored."), r("A.8.22", "Groups of services, users and systems are segregated."), r("A.8.23", "Access to external websites is managed."), r("A.5.14", "Rules, procedures or agreements for transferring information.")],
       soc2: [r("CC6.6", "Protections against threats from outside the system boundary."), r("CC6.7", "Transmission and movement of information is restricted and protected.")],
       nis2: [r("Art. 21(2)(j)", "Secured voice, video and text communications and secured emergency communications."), r("Art. 21(2)(g)", "Basic cyber hygiene.")],
       dora: [r("Art. 9(4)(b)", "Sound network and infrastructure management, able to isolate affected assets."), r("RTS 2024/1774 Art. 13", "Network security management, including segregation.")],
@@ -334,6 +334,18 @@ export const TOPICS = [
       nis2: [],
       dora: [r("Art. 9(2)", "Keep data available, authentic, intact and confidential, at rest, in use and in transit.")],
       cra: [r("Annex I, Part I (2)(g)", "Process only data that's adequate, relevant and limited to what's needed."), r("Annex I, Part I (2)(m)", "Let users securely and easily remove their data and settings.")],
+    },
+  },
+  {
+    id: "legal",
+    title: "Legal, contractual and record-keeping duties",
+    about: "Knowing which laws, contracts and rules apply to you, and keeping the records they ask for.",
+    refs: {
+      iso: [r("Clause 4.2", "Needs and expectations of interested parties, including legal and contractual ones, are identified."), r("A.5.31", "Legal, statutory, regulatory and contractual requirements are identified and kept up to date."), r("A.5.32", "Intellectual property rights are protected."), r("A.5.33", "Records are protected from loss, destruction, falsification and unauthorised access.")],
+      soc2: [],
+      nis2: [],
+      dora: [],
+      cra: [r("Art. 13(13)", "Keep the technical documentation and EU declaration of conformity for at least 10 years, or the support period if longer.")],
     },
   },
   {
