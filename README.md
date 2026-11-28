@@ -4,11 +4,11 @@ ISO/IEC 27001, SOC 2, NIS2, DORA and the EU Cyber Resilience Act, side by side.
 
 **Use it:** https://crosswalk.kimberly-wood.com
 
-If you run security for a company that sells into Europe, you can end up answering to all five of these at once. They cover much of the same ground in different words, and most crosswalks are either behind a paywall or a spreadsheet of one-to-one mappings that don't hold up. This one maps each framework onto 24 shared topics and says, in plain words, what each clause asks on that topic.
+If you run security for a company that sells into Europe, you can end up answering to all five of these at once. They cover much of the same ground in different words, and most crosswalks are either behind a paywall or a spreadsheet of one-to-one mappings that don't hold up. This one maps each framework onto 25 shared topics and says, in plain words, what each clause asks on that topic.
 
 ## What it shows
 
-- **24 topics**, from leadership and risk assessment to SBOMs and security updates for customers. For each, the clauses, controls or articles from every framework that deal with it, with a one-line summary of what each asks. Where a framework has nothing aimed at a topic, it says so.
+- **25 topics**, from leadership and risk assessment to SBOMs and security updates for customers. For each, the clauses, controls or articles from every framework that deal with it, with a one-line summary of what each asks. Where a framework has nothing aimed at a topic, it says so.
 - **Search by clause.** `8.8`, `A.8.8`, `CC7.1`, `cc6`, `Art. 21(2)(e)`, `9(4)(e)`, or a word like `backup`. Matches are highlighted, and the search stays in the page address so you can share it.
 - **Pick the frameworks you care about**, and hide the rest.
 - **Incident reporting deadlines** for NIS2, DORA, the CRA and GDPR in one table, since that's where they differ most.
