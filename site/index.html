@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>crosswalk · ISO 27001, SOC 2, NIS2, DORA and the CRA, side by side</title>
+<meta name="description" content="A free crosswalk between ISO/IEC 27001, SOC 2, NIS2, DORA and the EU Cyber Resilience Act. Search by clause ID or topic, see what each framework asks in plain words, and compare incident reporting deadlines.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="https://kimberly-wood.com/">~/kywood<span>_</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="https://kimberly-wood.com/tools/">Tools</a>
+      <a href="https://github.com/yvon-l/crosswalk">Source</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <p class="prompt">$ crosswalk</p>
+    <h1 class="display h-lg">One topic, five frameworks</h1>
+    <p class="lede">ISO 27001, SOC 2, NIS2, DORA and the Cyber Resilience Act cover a lot of the same ground in different words. Pick a topic, or type a clause like <code>8.8</code>, <code>CC7.1</code> or <code>Art. 21(2)(e)</code>, to see where each one deals with it and what it asks.</p>
+
+    <form id="find" class="check-form" role="search" autocomplete="off">
+      <label class="sr" for="q">Search by clause or topic</label>
+      <input id="q" name="q" type="search" spellcheck="false" autocapitalize="off" placeholder="8.8, CC6.1, Art. 23, backup, suppliers">
+      <button class="btn btn-solid" type="submit">Find</button>
+    </form>
+    <fieldset class="fw-pick">
+      <legend class="sr">Frameworks to show</legend>
+      <span class="muted small">Show</span>
+      <span id="fw-boxes"></span>
+    </fieldset>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <nav id="toc" class="toc" aria-label="Topics"></nav>
+    <div id="results"></div>
+
+    <section class="block" id="deadlines" aria-labelledby="dl-h">
+      <h2 id="dl-h" class="block-h">Incident reporting deadlines</h2>
+      <p class="block-lede">Where these laws differ most. Hours run from when you become aware, unless it says otherwise. Check the law itself and your national authority's guidance before you rely on this.</p>
+      <div id="dl"></div>
+    </section>
+
+    <section class="block" id="about" aria-labelledby="fw-h">
+      <h2 id="fw-h" class="block-h">The frameworks</h2>
+      <div id="fws"></div>
+    </section>
+
+    <section class="block" aria-labelledby="how-h">
+      <h2 id="how-h" class="block-h">How to read this</h2>
+      <ul class="more">
+        <li>Each framework is mapped onto shared topics, not onto the others. Two clauses on the same topic are rarely the same requirement, and meeting one doesn't mean you meet the other.</li>
+        <li>The summaries are mine, in plain words, to help you find your way. They're not the official text. For ISO 27001 and SOC 2, only the clause and criteria numbers are used; buy or read the originals for the wording.</li>
+        <li>"Nothing specific" means that framework has no clause aimed at the topic. It may still be covered by something broader.</li>
+        <li>This is a starting point for your own analysis, not legal advice or an audit opinion.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="sees">
+      <h2>What this page sees</h2>
+      <p>Nothing. It's a static page with the whole crosswalk built in. What you search for stays in your browser and the page address. No cookies, no analytics, and the page can't connect anywhere.</p>
+    </div>
+    <p class="fine">Made by <a href="https://kimberly-wood.com/">K.Y. Wood</a> · <a href="https://github.com/yvon-l/crosswalk">source on GitHub</a> · MIT license · Spotted a wrong mapping? <a href="https://github.com/yvon-l/crosswalk/issues">Open an issue</a>.</p>
+  </footer>
+</div>
+</body>
+</html>
